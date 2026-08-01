@@ -1,0 +1,19 @@
+[package]
+name = "jcode-provider-cli-common"
+version = "0.1.0"
+edition = "2024"
+description = "Shared substrate for local-subscription CLI provider adapters: redact-then-canonicalize digests, seat-state mapping, single-attempt policy, allowlist-only child environments, and the structured invocation result. No provider-specific code, no spawning, no network, no receipt writing."
+
+[lib]
+name = "jcode_provider_cli_common"
+path = "src/lib.rs"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+jcode-provider-core = { path = "../jcode-provider-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
